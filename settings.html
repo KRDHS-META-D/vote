@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>투표 설정</title>
+  <link rel="stylesheet" href="./css/setting.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>투표 설정</h1>
+    <div class="config-section">
+      <label for="number-of-teams-input">팀 수:</label>
+      <input type="number" id="number-of-teams-input" min="1" max="20" value="5">
+      <button class="button" id="apply-teams-button">적용</button>
+    </div>
+    <div class="global-actions">
+      <button class="button reset-button" onclick="resetscore()">전체 점수 초기화</button>
+      <button class="button announce-button" onclick="announceRankings()">순위 발표</button>
+      <button class="button save-all-button" onclick="saveAllTeamData()">모든 팀 정보 저장</button>
+      <button class="button vote-button" id="toggle-gif-button">투표 집계 숨기기</button>
+      <button class="button qr-button" id="toggle-qrcode">QR 띄우기</button>
+    </div>
+
+    <div id="ranking-controls" class="config-section hidden">
+      <h2>수동 순위 발표</h2>
+      <button class="button" onclick="revealRank(3)">3등 발표</button>
+      <button class="button" onclick="revealRank(2)">2등 발표</button>
+      <button class="button" onclick="revealRank(1)">1등 발표</button>
+    </div>
+
+    <div class="teams-grid">
+      <!-- Teams will be dynamically generated here by setting.js -->
+    </div>
+
+    <div class="config-section" style="margin-top: 30px;">
+        <h2>문구 띄우기</h2>
+    </div>
+    <div class="config-section">
+        <label for="rising-text-input">내용:</label>
+        <input type="text" id="rising-text-input" placeholder="화면에 띄울 문구" class="styled-input">
+        <label for="rising-text-color">색상:</label>
+        <input type="color" id="rising-text-color" value="#FFFFFF" class="styled-input">
+        <label for="effect-select">효과:</label>
+        <select id="effect-select" class="styled-input">
+            <option value="smoke">연기 효과</option>
+            <option value="fade">페이드인/아웃</option>
+            <option value="rain">비처럼 내리기</option>
+            <option value="notice">안내문</option>
+        </select>
+        <label for="quantity-input">개수:</label>
+        <input type="number" id="quantity-input" min="1" max="50" value="1" class="styled-input">
+        <label for="duration-input">지속 시간(초):</label>
+        <input type="number" id="duration-input" min="1" max="30" value="5" class="styled-input">
+        <label for="delay-input">딜레이(초):</label>
+        <input type="number" id="delay-input" min="0" max="10" value="0.5" step="0.1" class="styled-input">
+        <button class="button show-text-button" onclick="showRisingText()">띄우기</button>
+        <button class="button reset-button" onclick="forceClearAnimations()" style="background-color: #e74c3c;">모든 문구 강제 종료</button>
+    </div>
+
+    <div class="config-section" style="margin-top: 30px;">
+        <h2>점수 직접 조작</h2>
+    </div>
+    <div class="config-section">
+        <label for="score-team-select">팀 선택:</label>
+        <select id="score-team-select" class="styled-input"></select>
+        <label for="score-manipulate-input">점수:</label>
+        <input type="number" id="score-manipulate-input" value="10" class="styled-input">
+        <button class="button" onclick="manipulateScore('add')" style="background-color: #2ecc71;">더하기</button>
+        <button class="button" onclick="manipulateScore('subtract')" style="background-color: #e74c3c;">빼기</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.6.5/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.5/firebase-database.js"></script>
+  <script src="./js/firebaseConfig.js"></script>
+  <script src="./js/setting.js"></script>
+</body>
+</html>

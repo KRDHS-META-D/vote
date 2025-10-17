@@ -1,0 +1,285 @@
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f0f0f0;
+  overflow: hidden; /* 애니메이션이 화면을 벗어나지 않도록 */
+  transition: background-color 0.5s ease-out, color 0.5s ease-out;
+}
+
+body.ranking-background {
+  background-image: url('../img/res.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.vote-container {
+  text-align: center;
+  transition: opacity 0.5s ease-out;
+}
+
+#teamName {
+  font-size: 2.5em; /* 글자 크기 증가 */
+  margin-bottom: 20px; /* 여백 증가 */
+  color: #333; /* 기본 색상 */
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out, color 0.5s ease-out;
+}
+
+#voteCount {
+  font-size: 5em; /* 글자 크기 대폭 증가 */
+  color: #333;
+  font-weight: bold; /* 굵은 글씨체 */
+  transition: color 0.5s ease-out;
+}
+
+/* 팀 이름 변경 애니메이션 */
+.team-change-animate {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+#ranking-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#drumroll-effect {
+  font-size: 4em;
+  font-weight: bold;
+  animation: drumroll 0.5s infinite;
+}
+
+#rankings {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  width: 50%;
+  height: 400px;
+  margin-top: 40px;
+}
+
+.rank-podium {
+  flex-grow: 1; /* Make all podiums equal width */
+  flex-basis: 0; /* Ensure content size is ignored for equal width */
+  background-color: #e9ecef;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border: 2px solid #adb5bd;
+  padding: 20px;
+  text-align: center;
+  
+  /* New animation properties */
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease-out;
+}
+
+.rank-podium.reveal {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.rank-podium span {
+  font-size: 2em;
+  font-weight: bold;
+  display: block;
+}
+
+.rank-podium .team-name {
+  font-size: 1.8em;
+  font-weight: bold;
+  margin: 10px 0 5px 0;
+}
+
+.rank-podium .team-score {
+  font-size: 1.2em;
+  color: #495057;
+  margin: 0;
+}
+
+#rank-1 {
+  height: 80%;
+  background-color: #ffc107;
+  border-color: #e0a800;
+}
+#rank-2 {
+  height: 60%;
+  background-color: #ced4da;
+  border-color: #adb5bd;
+}
+#rank-3 {
+  height: 40%;
+  background-color: #f0ad4e;
+  border-color: #d9983d;
+}
+
+/* 순위별 색상 */
+#rank-1 span { color: #fff; text-shadow: 0 0 5px rgba(0,0,0,0.5); } /* Gold */
+#rank-2 span { color: #fff; text-shadow: 0 0 5px rgba(0,0,0,0.5); } /* Silver */
+#rank-3 span { color: #fff; text-shadow: 0 0 5px rgba(0,0,0,0.5); } /* Bronze */
+
+#reset-ranking-button {
+    margin-top: 40px;
+    padding: 10px 20px;
+    font-size: 1.2em;
+}
+
+#vote-gif {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  z-index: 100;
+}
+
+#vote-gif.visible {
+  opacity: 1;
+}
+
+#vote-QR {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  z-index: 100;
+}
+
+#vote-QR.visible {
+  opacity: 1;
+}
+
+/* 문구 띄우기 애니메이션 */
+#rising-text-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* 컨테이너가 다른 요소의 클릭을 방해하지 않도록 */
+  z-index: 999;
+}
+
+.animated-text {
+  position: absolute;
+  font-size: 3em;
+  font-weight: bold;
+  color: white;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+/* 연기 효과 */
+.effect-smoke {
+  animation: rise-up 7s ease-out forwards;
+}
+
+@keyframes rise-up {
+  0% {
+    bottom: 5%;
+    opacity: 1;
+    transform: translateX(-50%) scale(0.8);
+  }
+  100% {
+    bottom: 80%;
+    opacity: 0;
+    transform: translateX(-50%) scale(1.2);
+  }
+}
+
+/* 페이드인/아웃 효과 */
+.effect-fade {
+  animation: fade-in-out 4s ease-in-out forwards;
+}
+
+@keyframes fade-in-out {
+  0%, 100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  20%, 80% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* 비처럼 내리는 효과 */
+.effect-rain {
+  top: -10%;
+  animation: rain-down 5s linear forwards;
+}
+
+@keyframes rain-down {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh);
+  }
+}
+
+/* 안내문 효과 */
+.effect-notice {
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.75);
+  padding: 20px 40px;
+  border-radius: 12px;
+  max-width: 80%;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  animation-name: notice-effect;
+}
+
+@keyframes notice-effect {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50px);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes drumroll {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.1) rotate(-2deg); }
+  75% { transform: scale(1.1) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}

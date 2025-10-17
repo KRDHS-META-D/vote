@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>투표 진행 중</title>
+    <link rel="stylesheet" href="./css/vote.css"/>
+</head>
+<body>
+    <div id="rising-text-container"></div>
+
+    <div class="vote-container">
+        <h1 id="teamName">활성화된 팀을 확인 중...</h1>
+        <p>실시간 투표수:</p>
+        <div id="voteCount">0</div>
+    </div>
+
+    <div id="ranking-container" class="hidden">
+        <div id="drumroll-effect"></div>
+        <div id="rankings">
+            <div class="rank-podium" id="rank-2">
+                <span>2등</span>
+                <p class="team-name"></p>
+                <p class="team-score"></p>
+            </div>
+            <div class="rank-podium" id="rank-1">
+                <span>1등</span>
+                <p class="team-name"></p>
+                <p class="team-score"></p>
+            </div>
+            <div class="rank-podium" id="rank-3">
+                <span>3등</span>
+                <p class="team-name"></p>
+                <p class="team-score"></p>
+            </div>
+        </div>
+        <button id="reset-ranking-button" class="button">돌아가기</button>
+    </div>
+
+    <img id="vote-gif" src="img/투표진행.gif" alt="투표 집계중" class="hidden">
+    <img id="vote-QR" src="img/qr.png" alt="QR코드" class="hidden">
+
+  <script src="https://www.gstatic.com/firebasejs/8.6.5/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.5/firebase-database.js"></script>
+<script src="./js/firebaseConfig.js"></script>
+<script src="./js/vote.js"></script>
+</body>
+</html>

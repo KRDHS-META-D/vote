@@ -1,0 +1,214 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #0f296b;
+    margin-bottom: 20px;
+}
+
+.config-section {
+    text-align: center;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.config-section label {
+    font-weight: 600;
+}
+
+#number-of-teams-input {
+    width: 60px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    font-size: 16px;
+    text-align: center;
+}
+
+#apply-teams-button {
+    background-color: #3498db;
+}
+
+#apply-teams-button:hover {
+    background-color: #2980b9;
+}
+
+.global-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.button {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.reset-button {
+    background-color: #e74c3c;
+}
+
+.reset-button:hover {
+    background-color: #c0392b;
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.5);
+}
+
+.announce-button {
+    background-color: #d4d403;
+}
+
+.announce-button:hover {
+    background-color: #adad02;
+    box-shadow: 0 2px 8px rgba(46, 204, 113, 0.5);
+}
+
+.save-all-button {
+    background-color: #2ecc71;
+}
+
+.save-all-button:hover {
+    background-color: #27ae60;
+    box-shadow: 0 2px 8px rgba(46, 204, 113, 0.5);
+}
+
+.vote-button {
+    background-color: #3498db;
+}
+
+.vote-button:hover {
+    background-color: #2980b9;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.5);
+}
+
+.qr-button {
+    background-color: #e67e22;
+}
+
+.qr-button:hover {
+    background-color: #d35400;
+    box-shadow: 0 2px 8px rgba(230, 126, 34, 0.5);
+}
+
+.styled-input {
+    background-color: #e9ecef;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 16px;
+    color: #495057;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.styled-input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+}
+
+.show-text-button {
+    background-color: #9b59b6; /* 연한 보라색 */
+}
+
+.show-text-button:hover {
+    background-color: #8e44ad; /* 더 진한 보라색 */
+    box-shadow: 0 2px 8px rgba(155, 89, 182, 0.5);
+}
+
+
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.team-card {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.team-card.active-team {
+    border-color: #3498db;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+.team-card h3 {
+    margin: 0;
+    text-align: center;
+    color: #495057;
+}
+
+.team-card h3[contenteditable="true"] {
+    cursor: text;
+    border: 1px dashed #ced4da;
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+.team-card h3[contenteditable="true"]:focus {
+    outline: 2px solid #3498db;
+    background-color: #fff;
+}
+
+.activation-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.activate-button, .deactivate-button {
+    flex-grow: 1;
+    padding: 8px;
+    font-size: 14px;
+}
+
+.activate-button {
+    background-color: #3498db;
+}
+
+.activate-button:hover {
+    background-color: #2980b9;
+}
+
+.deactivate-button {
+    background-color: #95a5a6;
+}
+
+.deactivate-button:hover {
+    background-color: #7f8c8d;
+}
+
+.hidden {
+    display: none !important;
+}
